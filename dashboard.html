@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Restore Nusantara</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header class="top-header">
+  <span class="project-name">Admin Dashboard</span>
+  <button class="login-btn" onclick="logout()">Logout</button>
+</header>
+
+<main class="admin-container">
+
+  <div class="admin-header">
+    <h2>Admin Dashboard</h2>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="admin-grid">
+
+    <!-- FORM -->
+    <section class="admin-card">
+      <h3>Publish / Edit Article</h3>
+
+      <input type="hidden" id="editId">
+
+      <input id="aTitle" type="text" placeholder="Judul artikel">
+
+      <select id="aCategory">
+        <option value="">Pilih kategori</option>
+        <option>Sumatra</option>
+        <option>Jawa</option>
+        <option>Kalimantan</option>
+        <option>Sulawesi</option>
+        <option>Bali & Nusa Tenggara</option>
+        <option>Maluku & Papua</option>
+      </select>
+
+      <input id="aImage" type="file" accept="image/*">
+
+     <img
+       id="imagePreview"
+      style="
+        display:none;
+        width:100%;
+        max-height:180px;
+       object-fit:cover;
+       border-radius:8px;
+       margin-bottom:10px;
+       "
+          >
+
+      <textarea id="aContent" rows="6" placeholder="Isi artikel..."></textarea>
+
+      <button class="btn-primary" onclick="publishArticle()">Publish</button>
+      <button class="btn-secondary" onclick="saveDraft()">Save as Draft</button>
+
+      <div id="status-msg" class="status-box hidden"></div>
+    </section>
+
+    <!-- LIST -->
+    <section class="admin-card">
+      <h3>All Articles</h3>
+
+      <div class="article-tabs">
+        <button class="tab-btn active" data-tab="draft">Draft</button>
+        <button class="tab-btn" data-tab="published">Published</button>
+      </div>
+
+      <div id="articles-list" class="articles-admin-list articles-scroll"></div>
+    </section>
+
+  </div>
+</main>
+
+<script type="module" src="./js/firebase.js"></script>
+<script type="module" src="./js/admin.js"></script>
+
+</body>
+</html>
